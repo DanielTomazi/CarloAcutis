@@ -1,0 +1,117 @@
+:host {
+  display: block;
+}
+
+.candles {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: clamp(0.3rem, 1.5vw, 1.25rem);
+  min-height: 250px;
+  border-bottom: 4px solid rgb(255 255 255 / 0.2);
+}
+
+.candle {
+  position: relative;
+  flex: 1;
+  max-width: 56px;
+
+  span {
+    position: absolute;
+    inset: auto 0 10px;
+    text-align: center;
+    font-weight: 750;
+    color: #57431c;
+  }
+}
+
+.wax {
+  display: block;
+  height: var(--h);
+  border-radius: 8px 8px 0 0;
+  background: linear-gradient(90deg, #b9ad94, #ddd2ba 45%, #a89c83);
+  transition: background 0.8s;
+}
+
+.flame {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--h) + 8px);
+  width: 18px;
+  height: 36px;
+  margin-left: -9px;
+
+  // Pavio
+  &::before {
+    content: '';
+    position: absolute;
+    left: 8px;
+    bottom: -9px;
+    width: 2px;
+    height: 12px;
+    background: #8896ab;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50% 50% 46% 46% / 68% 68% 32% 32%;
+    background: radial-gradient(ellipse at 50% 78%, #fff 12%, #ffe08a 36%, #f59a2f 72%, #e2571d);
+    box-shadow:
+      0 0 22px 8px rgb(245 170 60 / 0.5),
+      0 0 70px 26px rgb(245 170 60 / 0.25);
+    transform: scale(0);
+    transform-origin: 50% 100%;
+    transition: transform 0.6s var(--ease);
+  }
+}
+
+.is-lit {
+  .wax {
+    background: linear-gradient(#ffe9b5, #f3e6cb 45%, #cbbd9f);
+  }
+
+  .flame::after {
+    transform: none;
+    animation: flicker 1.9s ease-in-out var(--d) infinite alternate;
+  }
+}
+
+@keyframes flicker {
+  0% {
+    transform: scale(1) rotate(-2deg);
+  }
+
+  35% {
+    transform: scale(0.94, 1.08) rotate(2deg);
+  }
+
+  70% {
+    transform: scale(1.04, 0.95) rotate(-1deg);
+  }
+
+  100% {
+    transform: scale(0.97, 1.05) rotate(3deg);
+  }
+}
+
+.panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-top: 1.75rem;
+
+  p {
+    font-size: 1.2rem;
+    font-weight: 650;
+  }
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}

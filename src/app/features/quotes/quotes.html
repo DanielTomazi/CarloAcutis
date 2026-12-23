@@ -1,0 +1,118 @@
+<app-page-header
+  heading="As palavras de Carlo"
+  lead="Frases curtas, diretas e cheias de fé. Guarde suas preferidas, copie ou transforme em imagem para compartilhar."
+/>
+
+<section class="section featured">
+  <div class="wrap">
+    <h2>{{ isToday() ? 'Frase do dia' : 'Frase sorteada' }}</h2>
+    @for (quote of [featured()]; track quote.id) {
+      <blockquote>“{{ quote.text }}”</blockquote>
+    }
+    <div class="featured-actions">
+      <button type="button" class="btn" (click)="drawAnother()">
+        <app-icon name="refresh" [size]="18" /> Sortear outra
+      </button>
+      <button type="button" class="btn btn--ghost" (click)="sharing.set(featured())">
+        <app-icon name="share" [size]="18" /> Criar imagem
+      </button>
+      <button type="button" class="btn btn--ghost" (click)="reflect()">
+        <app-icon name="plus" [size]="18" /> Refleti sobre ela
+      </button>
+    </div>
+    <p>
+      Reflexões de hoje: <strong>{{ devotion.counts().reflections }}</strong>
+    </p>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="wrap">
+    <div class="chips" role="group" aria-label="Filtrar por tema">
+      <button
+        type="button"
+        class="chip"
+        [attr.aria-pressed]="filter() === 'all'"
+        (click)="select('all')"
+      >
+        Todas
+      </button>
+      @for (theme of themes; track theme) {
+        <button
+          type="button"
+          class="chip"
+          [attr.aria-pressed]="filter() === theme"
+          (click)="select(theme)"
+        >
+          {{ theme }}
+        </button>
+      }
+      <button
+        type="button"
+        class="chip"
+        [attr.aria-pressed]="filter() === 'favorites'"
+        (click)="select('favorites')"
+      >
+        Favoritas ({{ favorites.ids().length }})
+      </button>
+    </div>
+    <p class="intro" aria-live="polite">{{ intro() }}</p>
+
+    <div class="grid">
+      @for (quote of visible(); track quote.id) {
+        <figure
+          class="card"
+          [id]="quote.id"
+          [class.is-long]="quote.text.length > 100"
+          data-shuffle
+          [style.--vt-name]="'q-' + quote.id"
+        >
+          <blockquote class="quote">“{{ quote.text }}”</blockquote>
+          @if (quote.context) {
+            <p class="context">{{ quote.context }}</p>
+          }
+          <figcaption>
+            <span>{{ quote.theme }}</span>
+            <button
+              type="button"
+              class="icon-btn"
+              [class.is-on]="favorites.has(quote.id)"
+              [attr.aria-pressed]="favorites.has(quote.id)"
+              (click)="favorites.toggle(quote.id)"
+              aria-label="Favoritar"
+              title="Favoritar"
+            >
+              <app-icon name="heart" />
+            </button>
+            <button
+              type="button"
+              class="icon-btn"
+              (click)="copy(quote)"
+              aria-label="Copiar frase"
+              title="Copiar"
+            >
+              <app-icon name="copy" />
+            </button>
+            <button
+              type="button"
+              class="icon-btn"
+              (click)="sharing.set(quote)"
+              aria-label="Criar imagem"
+              title="Criar imagem"
+            >
+              <app-icon name="share" />
+            </button>
+          </figcaption>
+        </figure>
+      } @empty {
+        <p class="empty">
+          Nenhuma favorita ainda. Toque no coração de uma frase para guardá-la aqui.
+        </p>
+      }
+    </div>
+  </div>
+</section>
+
+@if (sharing(); as quote) {
+  <app-share-dialog [quote]="quote" (closed)="sharing.set(null)" />
+}

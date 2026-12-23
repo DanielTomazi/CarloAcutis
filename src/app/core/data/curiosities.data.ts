@@ -1,0 +1,167 @@
+import { Curiosity, CuriosityTopic, Fact } from '../models/content';
+
+export const CURIOSITY_TOPICS: CuriosityTopic[] = [
+  'Tecnologia',
+  'Vida espiritual',
+  'Personalidade',
+  'Caridade',
+  'Doença e partida',
+  'Depois da morte',
+  'Família',
+];
+
+export const CURIOSITIES: Curiosity[] = [
+  {
+    id: 'autodidata',
+    topic: 'Tecnologia',
+    icon: 'laptop',
+    title: 'Autodidata em programação',
+    text: 'Carlo aprendeu programação sozinho aos 10 anos, dominando rapidamente HTML, CSS, JavaScript e outras linguagens. Criava websites complexos numa época em que poucos adultos sabiam usar computadores adequadamente.',
+  },
+  {
+    id: 'site',
+    topic: 'Tecnologia',
+    icon: 'globe',
+    title: 'O site dos milagres eucarísticos',
+    text: 'Aos 11 anos, Carlo começou um site que catalogaria mais de 150 milagres eucarísticos documentados pela Igreja, com fotos, mapas e descrições detalhadas. Foi pioneiro na evangelização digital.',
+  },
+  {
+    id: 'gamer',
+    topic: 'Tecnologia',
+    icon: 'game',
+    title: 'Gamer moderado',
+    text: 'Gostava de videogames, especialmente jogos de estratégia, mas se impunha limites rigorosos: jogava apenas 1 hora por semana. Dizia: "Prefiro passar tempo com Jesus do que com jogos."',
+  },
+  {
+    id: 'missa',
+    topic: 'Vida espiritual',
+    icon: 'church',
+    title: 'Missa diária aos 7 anos',
+    text: 'Após a Primeira Comunhão, começou a participar da Missa todos os dias. Quando não podia ir, ficava visivelmente triste. Suas professoras notavam como ele ficava radiante nos dias em que conseguia.',
+  },
+  {
+    id: 'peregrinacoes',
+    topic: 'Vida espiritual',
+    icon: 'route',
+    title: 'Peregrinações com a família',
+    text: 'Convenceu seus pais a visitarem os locais dos milagres eucarísticos. Viajaram pela Europa documentando esses lugares sagrados, e Carlo fazia questão de rezar em cada santuário.',
+  },
+  {
+    id: 'rosario',
+    topic: 'Vida espiritual',
+    icon: 'cross',
+    title: 'Rosário no bolso',
+    text: 'Sempre carregava um rosário no bolso e o rezava no trajeto de casa para a escola. Dizia que era uma forma de "conversar com a Mãe do Céu" durante o dia.',
+  },
+  {
+    id: 'humor',
+    topic: 'Personalidade',
+    icon: 'smile',
+    title: 'Humor e alegria',
+    text: 'Apesar da profunda espiritualidade, Carlo era conhecido por seu senso de humor. Adorava fazer piadas e tinha uma risada contagiante. Dizia que "um santo triste é um triste santo".',
+  },
+  {
+    id: 'animais',
+    topic: 'Personalidade',
+    icon: 'dog',
+    title: 'Amor pelos animais',
+    text: 'Tinha vários animais de estimação: cães, gatos, peixes e até tartarugas. Dizia que eram "presentes de Deus" e cuidava deles com muito carinho. Seu cão favorito se chamava Chiara.',
+  },
+  {
+    id: 'futebol',
+    topic: 'Personalidade',
+    icon: 'trophy',
+    title: 'Torcedor de futebol',
+    text: 'Era torcedor do Real Madrid e adorava jogar futebol. Mesmo sendo tímido, no campo se transformava. Sonhava em conhecer os jogadores do seu time favorito.',
+  },
+  {
+    id: 'sacos',
+    topic: 'Caridade',
+    icon: 'moon-star',
+    title: 'Sacos de dormir para moradores de rua',
+    text: 'Convenceu seus pais a comprarem sacos de dormir para os moradores de rua de Milão. Ele mesmo entregava e conversava com cada pessoa, tratando todas com dignidade.',
+  },
+  {
+    id: 'professor',
+    topic: 'Caridade',
+    icon: 'school',
+    title: 'Professor voluntário',
+    text: 'Ainda adolescente, dava aulas de catecismo para crianças e ajudava colegas com dificuldades nos estudos. Era paciente e criativo, usando até tecnologia para ensinar.',
+  },
+  {
+    id: 'mesada',
+    topic: 'Caridade',
+    icon: 'coins',
+    title: 'Mesada para os pobres',
+    text: 'Doava sua mesada para a caridade. Quando os pais ofereciam presentes caros, pedia que o dinheiro fosse dado aos necessitados. "Não preciso de mais coisas, mas eles precisam de tudo", dizia.',
+  },
+  {
+    id: 'serenidade',
+    topic: 'Doença e partida',
+    icon: 'heart',
+    title: 'Serenidade na doença',
+    text: 'Quando descobriu que tinha leucemia, disse: "Eu ofereço os sofrimentos que terei de suportar ao Senhor pelos pecadores e pela Igreja." Sua serenidade impressionou médicos e enfermeiros.',
+  },
+  {
+    id: 'desejo',
+    topic: 'Doença e partida',
+    icon: 'gift',
+    title: 'Último desejo',
+    text: 'Seu último desejo não foi para si mesmo, mas que seu trabalho sobre milagres eucarísticos fosse concluído e espalhado pelo mundo. "Quero que todos conheçam Jesus na Eucaristia", disse.',
+  },
+  {
+    id: 'tumulo',
+    topic: 'Depois da morte',
+    icon: 'landmark',
+    title: 'O túmulo em Assis',
+    text: 'Seu corpo está exposto para veneração no Santuário do Despojamento, na igreja de Santa Maria Maggiore, em Assis. Foi encontrado íntegro, mas não incorrupto, segundo o bispo local, e preparado para a veneração. Muitos peregrinos o visitam todos os anos.',
+  },
+  {
+    id: 'perfume',
+    topic: 'Depois da morte',
+    icon: 'flower',
+    title: 'Relatos de perfume',
+    text: 'Alguns fiéis relatam sentir um perfume suave e inexplicável perto do túmulo de Carlo ou ao tocar suas relíquias, algo que a devoção popular associa à santidade.',
+  },
+  {
+    id: 'patrono',
+    topic: 'Depois da morte',
+    icon: 'wifi',
+    title: 'Padroeiro da internet',
+    text: 'Embora não seja um título oficial, Carlo é considerado por muitos o padroeiro da internet e dos programadores. Sua festa é celebrada em 12 de outubro.',
+  },
+  {
+    id: 'apps',
+    topic: 'Depois da morte',
+    icon: 'phone',
+    title: 'Apps e sites em sua honra',
+    text: 'Diversos aplicativos e websites divulgam sua devoção, com novenas, orações e informações sobre milagres eucarísticos baseadas no trabalho original de Carlo.',
+  },
+  {
+    id: 'mae',
+    topic: 'Família',
+    icon: 'hand-heart',
+    title: 'Conversão da mãe',
+    text: 'A fé de Carlo converteu sua mãe, Antonia, que antes não era praticante. Ela se tornou uma das maiores promotoras da devoção ao filho e viaja pelo mundo contando sua história.',
+  },
+  {
+    id: 'nascimento',
+    topic: 'Família',
+    icon: 'baby',
+    title: 'Nascimento especial',
+    text: 'Nasceu no dia 3 de maio, antiga festa da Invenção da Santa Cruz. Sua mãe relata que, recém-nascido, ele olhava fixamente para o crucifixo no quarto do hospital.',
+  },
+];
+
+export const PERSONAL_FACTS: Fact[] = [
+  { label: 'Começou a programar', value: '10 anos' },
+  { label: 'Websites criados', value: 'Mais de 20' },
+  { label: 'Animais de estimação', value: '8' },
+  { label: 'Países visitados', value: '15' },
+  { label: 'Altura', value: '1,75 m' },
+  { label: 'Olhos', value: 'Castanhos' },
+  { label: 'Hobby favorito', value: 'Programação' },
+  { label: 'Esporte favorito', value: 'Futebol' },
+];
+
+export const SYMBOLS = ['Computador', 'Hóstia', 'Rosário', 'Cruz', 'Coração'];

@@ -1,0 +1,91 @@
+@media (prefers-reduced-motion: no-preference) {
+  [appReveal] {
+    opacity: 0;
+    translate: 0 28px;
+    transition:
+      opacity 0.8s var(--ease) var(--delay, 0ms),
+      translate 0.8s var(--ease) var(--delay, 0ms);
+
+    &.is-visible {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+// Troca de página
+::view-transition-old(root) {
+  animation: page-out 0.18s ease both;
+}
+
+::view-transition-new(root) {
+  animation: page-in 0.4s var(--ease) both;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+// Troca de tema: círculo que se abre a partir do botão
+.vt-theme {
+  &::view-transition-old(root) {
+    animation: none;
+  }
+
+  &::view-transition-new(root) {
+    animation: theme-reveal 0.65s var(--ease) both;
+  }
+}
+
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--vt-x) var(--vt-y));
+  }
+
+  to {
+    clip-path: circle(150vmax at var(--vt-x) var(--vt-y));
+  }
+}
+
+// Filtros: cada cartão desliza até a nova posição
+.vt-shuffle {
+  [data-shuffle] {
+    view-transition-name: var(--vt-name);
+  }
+
+  &::view-transition-old(root),
+  &::view-transition-new(root) {
+    animation: none;
+  }
+
+  &::view-transition-group(*) {
+    animation-duration: 0.45s;
+    animation-timing-function: cubic-bezier(0.2, 0.75, 0.2, 1);
+  }
+}

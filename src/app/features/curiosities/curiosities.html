@@ -1,0 +1,69 @@
+<app-page-header
+  heading="O Carlo de todo dia"
+  lead="Videogames com hora marcada, um cachorro chamado Chiara, um rosário no bolso. Os detalhes que fazem dele alguém próximo."
+/>
+
+<section class="section">
+  <div class="wrap">
+    <div class="chips" role="group" aria-label="Filtrar por assunto">
+      <button
+        type="button"
+        class="chip"
+        [attr.aria-pressed]="topic() === null"
+        (click)="select(null)"
+      >
+        Tudo
+      </button>
+      @for (item of topics; track item) {
+        <button
+          type="button"
+          class="chip"
+          [attr.aria-pressed]="topic() === item"
+          (click)="select(item)"
+        >
+          {{ item }}
+        </button>
+      }
+    </div>
+
+    <div class="grid">
+      @for (item of visible(); track item.id) {
+        <article
+          class="card"
+          [id]="item.id"
+          data-shuffle
+          [style.--vt-name]="'c-' + item.id"
+          appSpotlight
+        >
+          <app-icon [name]="item.icon" [size]="30" />
+          <h2>{{ item.title }}</h2>
+          <p>{{ item.text }}</p>
+          <p class="topic">{{ item.topic }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section section--deep">
+  <div class="wrap profile">
+    <div appReveal>
+      <h2>Perfil do usuário</h2>
+      <p>Se Carlo tivesse uma página de perfil, ela seria mais ou menos assim.</p>
+      <h3>Símbolos ligados a ele</h3>
+      <ul>
+        @for (symbol of symbols; track symbol) {
+          <li>{{ symbol }}</li>
+        }
+      </ul>
+    </div>
+    <dl appReveal [revealDelay]="100">
+      @for (fact of facts; track fact.label) {
+        <div>
+          <dt>{{ fact.label }}</dt>
+          <dd>{{ fact.value }}</dd>
+        </div>
+      }
+    </dl>
+  </div>
+</section>

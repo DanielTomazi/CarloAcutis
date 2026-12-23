@@ -1,0 +1,27 @@
+<div #root class="road">
+  <svg [attr.viewBox]="'0 0 ' + size().width + ' ' + size().height" aria-hidden="true">
+    <path class="asphalt" [attr.d]="path()" />
+    <path class="lane" [attr.d]="path()" />
+    <path
+      #trail
+      class="trail"
+      [attr.d]="path()"
+      [attr.stroke-dasharray]="length()"
+      [attr.stroke-dashoffset]="length() - travelled()"
+    />
+    <g [attr.transform]="'translate(' + marker().x + ' ' + marker().y + ')'">
+      <circle class="halo" r="20" />
+      <circle class="dot" r="9" />
+    </g>
+  </svg>
+
+  <ol>
+    @for (item of milestones; track item.year; let i = $index) {
+      <li [class.is-reached]="i < reached()">
+        <time class="sign" [attr.datetime]="item.year">{{ item.year }}</time>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.text }}</p>
+      </li>
+    }
+  </ol>
+</div>

@@ -1,0 +1,73 @@
+<header class="bar" [class.is-solid]="solid() || menuOpen()">
+  <div class="wrap inner">
+    <a class="brand" routerLink="/" aria-label="Carlo Acutis, página inicial">
+      <img src="favicon.svg" alt="" width="36" height="36" />
+      <span>Carlo Acutis</span>
+    </a>
+
+    <nav class="links" aria-label="Principal">
+      @for (item of items; track item.path) {
+        <a
+          [routerLink]="item.path"
+          routerLinkActive="is-active"
+          ariaCurrentWhenActive="page"
+          [routerLinkActiveOptions]="{ exact: item.path === '/' }"
+          >{{ item.label }}</a
+        >
+      }
+    </nav>
+
+    <div class="actions">
+      <button
+        type="button"
+        class="icon-btn"
+        (click)="palette.open()"
+        aria-label="Buscar no site"
+        title="Buscar (Ctrl + K)"
+      >
+        <app-icon name="search" />
+      </button>
+      <button
+        #themeButton
+        type="button"
+        class="icon-btn"
+        (click)="themes.toggle(themeButton)"
+        [attr.aria-label]="themes.theme() === 'dark' ? 'Usar tema claro' : 'Usar tema escuro'"
+      >
+        <app-icon [name]="themes.theme() === 'dark' ? 'sun' : 'moon'" />
+      </button>
+      <button
+        type="button"
+        class="icon-btn menu-btn"
+        (click)="setMenu(!menuOpen())"
+        [attr.aria-expanded]="menuOpen()"
+        aria-controls="menu-mobile"
+        [attr.aria-label]="menuOpen() ? 'Fechar menu' : 'Abrir menu'"
+      >
+        <app-icon [name]="menuOpen() ? 'close' : 'menu'" [size]="24" />
+      </button>
+    </div>
+  </div>
+  <div class="progress" [style.transform]="'scaleX(' + progress() + ')'"></div>
+</header>
+
+<nav
+  id="menu-mobile"
+  class="sheet"
+  [class.is-open]="menuOpen()"
+  [attr.inert]="menuOpen() ? null : ''"
+  aria-label="Menu"
+>
+  @for (item of items; track item.path; let i = $index) {
+    <a
+      [routerLink]="item.path"
+      routerLinkActive="is-active"
+      [routerLinkActiveOptions]="{ exact: item.path === '/' }"
+      [style.--i]="i"
+      (click)="setMenu(false)"
+    >
+      <span>{{ item.label }}</span>
+      <small>{{ item.hint }}</small>
+    </a>
+  }
+</nav>

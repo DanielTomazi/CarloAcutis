@@ -1,0 +1,119 @@
+<section class="hero">
+  <app-sky-road />
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <h1>São Carlo Acutis</h1>
+      <p class="hero-quote">“A Eucaristia é a minha autoestrada para o céu.”</p>
+      <p class="hero-lead">
+        Um jovem comum de Milão que amava computadores, viveu para Cristo e usou a internet para
+        evangelizar. Partiu aos 15 anos. Em 2025, foi proclamado santo.
+      </p>
+      <div class="hero-actions">
+        <a class="btn" routerLink="/biografia"
+          >Conhecer sua história <app-icon name="arrow-right" [size]="18"
+        /></a>
+        <a class="btn btn--ghost" routerLink="/milagres">Ver milagres</a>
+      </div>
+    </div>
+    <div class="portrait" appTilt>
+      <img
+        src="img/carlo-acutis.webp"
+        alt="Carlo Acutis sorrindo, de camisa polo vermelha e mochila, com as montanhas ao fundo"
+        width="1600"
+        height="1268"
+        fetchpriority="high"
+      />
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head" appReveal>
+      <h2>O santo da era digital</h2>
+      <p>
+        Mochila, tênis, computador e Missa todos os dias. Carlo mostrou que dá para ser do seu tempo
+        e ser de Deus.
+      </p>
+    </div>
+
+    <div class="bento">
+      <article class="card coder" appReveal appSpotlight (pointerenter)="typeCode()">
+        <div>
+          <h3>Programador precoce</h3>
+          <p>
+            Aos 11 anos, Carlo já criava websites e amava tecnologia, usando seus talentos para
+            evangelizar.
+          </p>
+        </div>
+        <div class="browser" aria-hidden="true">
+          <span class="browser-bar"><i></i><i></i><i></i></span>
+          <pre>{{ code() }}<b></b></pre>
+        </div>
+      </article>
+
+      <article class="card devotion" appReveal [revealDelay]="100" appSpotlight>
+        <div class="host-light" aria-hidden="true"><i></i></div>
+        <h3>Devoto da Eucaristia</h3>
+        <p>Tinha profunda devoção ao Santíssimo Sacramento e participava da Missa diariamente.</p>
+      </article>
+
+      <article class="card generous" appReveal [revealDelay]="200" appSpotlight>
+        <app-icon name="hand-heart" [size]="44" />
+        <h3>Coração generoso</h3>
+        <p>
+          Ajudava os necessitados e dedicava tempo aos mais pobres, vivendo o Evangelho na prática.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="wrap">
+    <div class="section-head" appReveal>
+      <h2>A estrada de Carlo até o céu</h2>
+      <p>De Londres à Praça São Pedro, os marcos do caminho de Carlo.</p>
+    </div>
+    <app-life-road />
+  </div>
+</section>
+
+<section class="section day-quote">
+  <div class="wrap" appReveal>
+    <h2>Frase do dia</h2>
+    <blockquote>“{{ quote.text }}”</blockquote>
+    <a class="btn btn--ghost" routerLink="/frases" [fragment]="quote.id">Ver todas as frases</a>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="board" appReveal>
+    <h2>Escolha sua próxima saída</h2>
+    <nav aria-label="Seções do site">
+      @for (item of destinations; track item.path) {
+        <a [routerLink]="item.path">
+          <app-icon name="arrow-up-right" [size]="30" />
+          <span
+            >{{ item.label }}<small>{{ item.hint }}</small></span
+          >
+        </a>
+      }
+    </nav>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap prayer" appReveal>
+    <div>
+      <h2>{{ prayer.title }}</h2>
+      <p>Leia aqui, ou abra o modo de oração: tela cheia, sem distrações, um trecho por vez.</p>
+      <app-guided-prayer [prayer]="prayer" />
+    </div>
+    <div class="prayer-text">
+      @for (paragraph of prayer.paragraphs; track $index) {
+        <p>{{ paragraph }}</p>
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,19 @@
+# Build
+/dist
+/tmp
+/out-tsc
+/.angular
+
+# Dependências
+/node_modules
+npm-debug.log*
+
+# Editores
+.idea/
+.vscode/
+.history/
+*.sublime-workspace
+
+# Sistema
+.DS_Store
+Thumbs.db

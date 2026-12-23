@@ -1,0 +1,51 @@
+// Cores retiradas da foto de Carlo: montanhas, camisa polo e campo de trigo.
+// O verde vem das placas das autoestradas italianas e só aparece em sinalização.
+:root {
+  --bg: #f3f6fa;
+  --bg-alt: #e7edf4;
+  --surface: #ffffff;
+  --ink: #12213a;
+  --muted: #4d5f78;
+  --line: #d0dae5;
+  --accent: #b3172a;
+  --gold: #8a5a0b;
+  --focus: #1b62b5;
+
+  // Constantes nos dois temas
+  --red: #b3172a;
+  --red-strong: #930f20;
+  --wheat: #edbd62;
+  --sign: #0b6b47;
+  --deep: #0f1f38;
+  --deep-2: #1a3358;
+  --on-deep: #f2f6fb;
+  --on-deep-muted: #b6c6da;
+  --line-deep: rgb(255 255 255 / 0.16);
+
+  --font: 'Overpass Variable', 'Segoe UI', sans-serif;
+  --serif: 'Newsreader Variable', Georgia, serif;
+
+  --radius: 14px;
+  --radius-sm: 8px;
+  --shadow: 0 18px 40px -22px rgb(15 31 56 / 0.4);
+  --wrap: 1200px;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --section: clamp(4.5rem, 10vw, 8rem);
+  --nav-h: 72px;
+  --ease: cubic-bezier(0.2, 0.75, 0.2, 1);
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --bg: #0a1322;
+  --bg-alt: #0e1a2d;
+  --surface: #13213a;
+  --ink: #e8eef7;
+  --muted: #a3b5cc;
+  --line: #263a58;
+  --accent: #ff7d86;
+  --gold: #edbd62;
+  --focus: #8dbdf5;
+  --shadow: 0 18px 40px -22px rgb(0 0 0 / 0.8);
+  color-scheme: dark;
+}

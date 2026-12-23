@@ -1,0 +1,97 @@
+<app-page-header
+  heading="A vida de Carlo"
+  lead="Quinze anos bastaram para transformar a paixão pela tecnologia em missão, e uma rotina comum em santidade."
+/>
+
+<div class="wrap section layout">
+  <nav class="toc" aria-label="Capítulos">
+    <ol [style.--progress]="activeIndex() / (chapters.length - 1)">
+      @for (chapter of chapters; track chapter.id; let i = $index) {
+        <li [class.is-past]="i <= activeIndex()">
+          <a
+            routerLink="."
+            [fragment]="chapter.id"
+            [attr.aria-current]="chapter.id === activeId() ? 'true' : null"
+            >{{ chapter.title }}</a
+          >
+        </li>
+      }
+    </ol>
+  </nav>
+
+  <div class="story">
+    <figure>
+      <img
+        src="img/carlo-acutis.webp"
+        alt="Carlo Acutis em um passeio pelas montanhas"
+        width="1600"
+        height="1268"
+      />
+      <figcaption>Carlo Acutis (1991 a 2006)</figcaption>
+    </figure>
+
+    @for (chapter of chapters; track chapter.id) {
+      <article [id]="chapter.id" appReveal>
+        <p class="years">{{ chapter.years }}</p>
+        <h2>{{ chapter.title }}</h2>
+        @for (block of chapter.blocks; track $index) {
+          @switch (block.type) {
+            @case ('text') {
+              <p>{{ block.text }}</p>
+            }
+            @case ('quote') {
+              <blockquote class="quote">“{{ block.text }}”</blockquote>
+            }
+            @case ('list') {
+              <ul class="ticks">
+                @for (item of block.items; track item.text) {
+                  <li>
+                    @if (item.label) {
+                      <strong>{{ item.label }}:</strong>
+                    }
+                    {{ item.text }}
+                  </li>
+                }
+              </ul>
+            }
+          }
+        }
+      </article>
+    }
+    <a class="btn" routerLink="/milagres"
+      >Continuar para os milagres <app-icon name="arrow-right" [size]="18"
+    /></a>
+  </div>
+</div>
+
+<section class="section section--alt">
+  <div class="wrap records">
+    <div appReveal>
+      <h2>Ficha</h2>
+      <dl class="facts">
+        @for (fact of facts; track fact.label) {
+          <div>
+            <dt>{{ fact.label }}</dt>
+            <dd>{{ fact.value }}</dd>
+          </div>
+        }
+      </dl>
+    </div>
+    <div appReveal [revealDelay]="80">
+      <h2>Suas devoções</h2>
+      <ul class="ticks">
+        @for (item of devotions; track item) {
+          <li>{{ item }}</li>
+        }
+      </ul>
+    </div>
+    <div appReveal [revealDelay]="160">
+      <h2>Invocado por</h2>
+      <ul class="ticks">
+        @for (item of patronages; track item) {
+          <li>{{ item }}</li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>

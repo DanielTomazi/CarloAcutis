@@ -1,0 +1,143 @@
+.bar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 100;
+  color: #fff;
+  view-transition-name: navbar;
+  transition:
+    background 0.3s,
+    color 0.3s,
+    box-shadow 0.3s;
+
+  &.is-solid {
+    color: var(--ink);
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 1px 0 var(--line);
+  }
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: var(--nav-h);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.links {
+  display: none;
+  gap: 0.25rem;
+
+  a {
+    position: relative;
+    padding: 0.7rem 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: auto 0.85rem 0.35rem;
+      height: 3px;
+      background: var(--wheat);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s var(--ease);
+    }
+
+    &:hover::after,
+    &.is-active::after {
+      transform: none;
+    }
+  }
+}
+
+.actions {
+  display: flex;
+  margin-right: -10px;
+}
+
+.progress {
+  height: 3px;
+  margin-top: -3px;
+  background: var(--wheat);
+  transform-origin: left;
+}
+
+.sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--nav-h) + 1rem) var(--gutter) 2rem;
+  overflow-y: auto;
+  background: var(--bg);
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.25s,
+    visibility 0.25s;
+
+  a {
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    opacity: 0;
+    translate: 0 16px;
+    transition:
+      opacity 0.4s,
+      translate 0.5s var(--ease);
+  }
+
+  span {
+    display: block;
+    font-size: 1.65rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+  }
+
+  small {
+    font-size: 1rem;
+    color: var(--muted);
+  }
+
+  .is-active span {
+    color: var(--accent);
+  }
+
+  &.is-open {
+    visibility: visible;
+    opacity: 1;
+
+    a {
+      opacity: 1;
+      translate: 0 0;
+      transition-delay: calc(var(--i) * 45ms);
+    }
+  }
+}
+
+@media (min-width: 960px) {
+  .links {
+    display: flex;
+  }
+
+  .menu-btn,
+  .sheet {
+    display: none;
+  }
+}

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <title>São Carlo Acutis</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A vida, os milagres e as palavras de São Carlo Acutis, o jovem que usou a internet para evangelizar."
+    />
+    <meta name="theme-color" content="#0f1f38" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="São Carlo Acutis" />
+    <meta
+      property="og:description"
+      content="A vida, os milagres e as palavras do jovem que usou a internet para evangelizar."
+    />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <script>
+      // Aplica o tema salvo antes da primeira pintura, evitando um clarão na tela.
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <app-root></app-root>
+    <noscript>Este site precisa de JavaScript para funcionar.</noscript>
+  </body>
+</html>

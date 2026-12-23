@@ -1,0 +1,46 @@
+<footer>
+  <div class="wrap grid">
+    <div class="about">
+      <p class="quote">
+        “A tristeza é dirigir o olhar para si mesmo. A felicidade é dirigir o olhar para Deus.”
+      </p>
+      <p class="muted">
+        Site dedicado à memória e devoção de São Carlo Acutis, o jovem santo da era digital.
+      </p>
+    </div>
+
+    <nav aria-label="Rodapé">
+      <h2>Páginas</h2>
+      <ul>
+        @for (item of items; track item.path) {
+          <li>
+            <a [routerLink]="item.path">{{ item.label }}</a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <div>
+      <h2>Para ir além</h2>
+      <ul>
+        <li>
+          <a href="https://www.carloacutis.com/" target="_blank" rel="noopener"
+            >Associação Carlo Acutis <app-icon name="arrow-up-right" [size]="16"
+          /></a>
+        </li>
+        <li>
+          <a href="https://www.miracolieucaristici.org/" target="_blank" rel="noopener"
+            >Milagres eucarísticos <app-icon name="arrow-up-right" [size]="16"
+          /></a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="wrap end">
+    <p>&copy; {{ year }} Daniel Tomazi. Feito para a glória de Deus.</p>
+    <button type="button" class="btn btn--ghost" (click)="toTop()">
+      Voltar ao topo <app-icon name="arrow-up" [size]="18" />
+    </button>
+  </div>
+</footer>

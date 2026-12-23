@@ -1,0 +1,132 @@
+<app-page-header
+  heading="Os milagres de Carlo"
+  lead="Dois milagres reconhecidos pela Igreja o levaram aos altares. Muitas outras graças são contadas por quem pediu sua ajuda."
+/>
+
+<section class="section">
+  <div class="wrap">
+    @for (miracle of miracles; track miracle.id) {
+      <article class="case" [id]="miracle.id">
+        <div class="case-side">
+          <p class="role">{{ miracle.role }}</p>
+          <h2>{{ miracle.person }}</h2>
+          <dl class="facts">
+            @for (fact of miracle.facts; track fact.label) {
+              <div>
+                <dt>{{ fact.label }}</dt>
+                <dd>{{ fact.value }}</dd>
+              </div>
+            }
+          </dl>
+        </div>
+        <ol>
+          @for (chapter of miracle.chapters; track chapter.title) {
+            <li appReveal>
+              <h3>{{ chapter.title }}</h3>
+              <p>{{ chapter.text }}</p>
+            </li>
+          }
+        </ol>
+      </article>
+    }
+  </div>
+</section>
+
+<section class="section section--deep" id="novena">
+  <div class="wrap">
+    <div class="section-head" appReveal>
+      <h2>Reze a novena</h2>
+      <p>
+        Nove dias, nove velas. Reze a oração, acenda a vela do dia e volte amanhã: seu progresso
+        fica guardado neste navegador.
+      </p>
+    </div>
+    <app-novena />
+
+    <div class="novena-grid">
+      <div appReveal>
+        <h3>{{ prayer.title }}</h3>
+        <div class="prayer-text">
+          @for (paragraph of prayer.paragraphs; track $index) {
+            <p>{{ paragraph }}</p>
+          }
+        </div>
+        <app-guided-prayer [prayer]="prayer" />
+      </div>
+      <div appReveal [revealDelay]="100">
+        <h3>Em cada dia</h3>
+        <ul class="ticks">
+          @for (item of practices; track item) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head" appReveal>
+      <h2>Outras graças relatadas</h2>
+      <p>
+        Relatos de devotos ao redor do mundo. Não passaram por reconhecimento oficial da Igreja.
+      </p>
+    </div>
+    <div class="graces">
+      @for (grace of graces; track grace.title; let i = $index) {
+        <article class="card" appReveal [revealDelay]="(i % 3) * 80" appSpotlight>
+          <app-icon [name]="grace.icon" [size]="28" />
+          <h3>{{ grace.title }}</h3>
+          <p class="place">{{ grace.place }}</p>
+          <p>{{ grace.text }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="wrap">
+    <div class="section-head" appReveal><h2>Testemunhos de fiéis</h2></div>
+    <div class="voices" tabindex="0" role="region" aria-label="Testemunhos, role para o lado">
+      @for (item of testimonials; track item.name) {
+        <figure>
+          <blockquote class="quote">“{{ item.text }}”</blockquote>
+          <figcaption>
+            <strong>{{ item.name }}</strong
+            >, {{ item.city }}
+          </figcaption>
+        </figure>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap help">
+    <div appReveal>
+      <h2>Recebeu uma graça?</h2>
+      <p>Se você acredita ter recebido uma graça pela intercessão de Carlo:</p>
+      <ul class="ticks">
+        @for (item of report; track item) {
+          <li>{{ item }}</li>
+        }
+      </ul>
+    </div>
+    <div appReveal [revealDelay]="80">
+      <h2>Onde estão as relíquias</h2>
+      <p>Relíquias autênticas podem ser veneradas em:</p>
+      <ul class="ticks">
+        @for (item of relics; track item) {
+          <li>{{ item }}</li>
+        }
+      </ul>
+    </div>
+    <div appReveal [revealDelay]="160">
+      <h2>Festa litúrgica</h2>
+      <p class="feast">12 de outubro</p>
+      <p>Dia em que Carlo partiu para o céu.</p>
+    </div>
+  </div>
+</section>

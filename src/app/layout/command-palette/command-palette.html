@@ -1,0 +1,42 @@
+<dialog #dialog aria-label="Buscar no site" (close)="close()" (click)="onBackdrop($event)">
+  <div class="field">
+    <app-icon name="search" />
+    <input
+      #field
+      type="text"
+      role="combobox"
+      aria-expanded="true"
+      aria-controls="resultados"
+      aria-label="Buscar"
+      [attr.aria-activedescendant]="results().length ? 'resultado-' + active() : null"
+      autocomplete="off"
+      autofocus
+      placeholder="Busque por uma frase, lugar ou tema"
+      [value]="query()"
+      (input)="query.set(field.value)"
+      (keydown)="onKeydown($event)"
+    />
+    <button type="button" class="icon-btn" (click)="close()" aria-label="Fechar busca">
+      <app-icon name="close" />
+    </button>
+  </div>
+
+  <ul #list id="resultados" role="listbox" aria-label="Resultados">
+    @for (item of results(); track item.path + item.title; let i = $index) {
+      <li
+        role="option"
+        [id]="'resultado-' + i"
+        [attr.aria-selected]="i === active()"
+        (pointermove)="active.set(i)"
+        (click)="go(item)"
+      >
+        <app-icon [name]="item.icon" />
+        <span>{{ item.title }}</span>
+        <small>{{ item.kind }}</small>
+      </li>
+    }
+  </ul>
+  @if (!results().length) {
+    <p>Nada encontrado para “{{ query() }}”. Tente uma palavra como “missa” ou “internet”.</p>
+  }
+</dialog>

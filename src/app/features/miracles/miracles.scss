@@ -1,0 +1,150 @@
+.case {
+  display: grid;
+  gap: 2rem;
+
+  & + & {
+    margin-top: var(--section);
+  }
+
+  .role {
+    margin-bottom: 0.4rem;
+    font-size: 1.1rem;
+    font-weight: 750;
+    color: var(--gold);
+  }
+
+  .facts {
+    margin-top: 1.5rem;
+  }
+
+  li {
+    padding: 0 0 2.25rem 1.75rem;
+    border-left: 4px solid var(--wheat);
+
+    &:last-child {
+      padding-bottom: 0;
+    }
+
+    p {
+      margin-top: 0.6rem;
+      font-size: 1.12rem;
+    }
+  }
+
+  h3 {
+    font-size: 1.5rem;
+  }
+}
+
+.novena-grid {
+  display: grid;
+  gap: 3rem;
+  margin-top: clamp(3rem, 7vw, 5rem);
+
+  h3 {
+    margin-bottom: 1rem;
+    font-size: 1.6rem;
+  }
+}
+
+.prayer-text p {
+  margin-bottom: 1rem;
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+app-guided-prayer {
+  display: block;
+  margin-top: 1.75rem;
+}
+
+.graces {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 1rem;
+
+  app-icon {
+    color: var(--accent);
+  }
+
+  h3 {
+    margin-top: 1.1rem;
+  }
+
+  p {
+    margin-top: 0.5rem;
+    color: var(--muted);
+  }
+
+  .place {
+    margin-top: 0.15rem;
+    font-weight: 650;
+    color: var(--gold);
+  }
+}
+
+.voices {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(86%, 34rem);
+  gap: clamp(2rem, 5vw, 4rem);
+  padding-bottom: 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+
+  figure {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.5rem;
+    scroll-snap-align: start;
+  }
+
+  .quote {
+    margin: 0;
+    font-size: 1.4rem;
+  }
+}
+
+.help {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  gap: 3rem clamp(2rem, 5vw, 4rem);
+
+  h2 {
+    margin-bottom: 0.9rem;
+    font-size: 1.6rem;
+  }
+
+  p {
+    color: var(--muted);
+  }
+
+  .feast {
+    font-size: 2.4rem;
+    font-weight: 850;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    color: var(--accent);
+  }
+}
+
+@media (min-width: 900px) {
+  .case {
+    grid-template-columns: 360px 1fr;
+    gap: clamp(3rem, 8vw, 7rem);
+  }
+
+  .case-side {
+    position: sticky;
+    top: calc(var(--nav-h) + 2rem);
+    align-self: start;
+  }
+
+  .novena-grid {
+    grid-template-columns: 1.6fr 1fr;
+    gap: 6rem;
+  }
+}

@@ -1,0 +1,179 @@
+<app-page-header
+  heading="A autoestrada para o céu"
+  lead="Para Carlo, a Eucaristia não era um costume. Era um encontro diário com Jesus, e o centro de tudo o que fazia."
+/>
+
+<section class="section">
+  <div class="wrap intro">
+    <div appReveal>
+      <h2>O centro da vida de Carlo</h2>
+      <p>
+        Desde a Primeira Comunhão, aos 7 anos, Carlo desenvolveu uma devoção ao Santíssimo
+        Sacramento que impressionava até os sacerdotes mais experientes. Aos 11, resumiu tudo em uma
+        frase: "a Eucaristia é a minha autoestrada para o céu". Era o caminho mais direto e seguro
+        para chegar a Deus.
+      </p>
+    </div>
+    <dl class="facts" appReveal [revealDelay]="100">
+      @for (fact of facts; track fact.label) {
+        <div>
+          <dt>{{ fact.label }}</dt>
+          <dd>{{ fact.value }}</dd>
+        </div>
+      }
+    </dl>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="wrap">
+    <div class="section-head" appReveal>
+      <h2>A Missa de cada dia</h2>
+      <p>Com escola, amigos e projetos, ele sempre encontrava tempo para a celebração.</p>
+    </div>
+    <ol class="routine">
+      @for (item of routine; track item.title; let i = $index) {
+        <li appReveal [revealDelay]="i * 90">
+          <app-icon [name]="item.icon" [size]="32" />
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.text }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
+
+<section class="section section--deep" id="globo">
+  <div class="wrap">
+    <div class="section-head" appReveal>
+      <h2>O mapa dos milagres eucarísticos</h2>
+      <p>
+        Carlo pesquisou esses lugares e reuniu tudo em um site. Gire o globo ou escolha um destino.
+      </p>
+    </div>
+    <div class="atlas">
+      <app-miracle-globe [places]="miracles" [(selected)]="selected" />
+      <div>
+        <div class="places" role="group" aria-label="Locais dos milagres">
+          @for (item of miracles; track item.id) {
+            <button
+              type="button"
+              [attr.aria-pressed]="item === selected()"
+              (click)="selected.set(item)"
+            >
+              {{ item.place }}<small>{{ item.country }}</small>
+            </button>
+          }
+        </div>
+        <div class="detail" aria-live="polite">
+          @for (item of [selected()]; track item.id) {
+            <div>
+              <h3>{{ item.place }}, {{ item.country }}</h3>
+              <p class="date">{{ item.date }}</p>
+              <p>{{ item.text }}</p>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap intro">
+    <div appReveal>
+      <h2>O site que ele criou</h2>
+      <p>
+        O projeto mais importante de Carlo nasceu do desejo de mostrar a outros jovens o que ele via
+        na Eucaristia. Continua no ar e já virou exposição em vários países.
+      </p>
+      <a class="btn" href="https://www.miracolieucaristici.org/" target="_blank" rel="noopener"
+        >Visitar o site original <app-icon name="arrow-up-right" [size]="18"
+      /></a>
+    </div>
+    <ul class="ticks" appReveal [revealDelay]="100">
+      @for (item of features; track item.label) {
+        <li>
+          <strong>{{ item.label }}</strong> {{ item.value }}
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="wrap">
+    <div class="section-head" appReveal>
+      <h2>O que ele ensinava</h2>
+      <p>
+        Carlo explicava os mistérios da fé de um jeito simples, principalmente para outros jovens.
+      </p>
+    </div>
+    <div class="teachings">
+      @for (item of teachings; track item.label; let i = $index) {
+        <figure appReveal [revealDelay]="(i % 2) * 90">
+          <figcaption>{{ item.label }}</figcaption>
+          <blockquote class="quote">“{{ item.value }}”</blockquote>
+        </figure>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head" appReveal>
+      <h2>Em silêncio, diante do Santíssimo</h2>
+      <p>Além da Missa, a adoração era sua forma preferida de estar com Jesus.</p>
+    </div>
+    <div class="practices">
+      @for (item of practices; track item.label) {
+        <div appReveal>
+          <h3>{{ item.label }}</h3>
+          <p>{{ item.value }}</p>
+        </div>
+      }
+    </div>
+    <div class="lists">
+      <div appReveal>
+        <h3>Um legado que continua</h3>
+        <ul class="ticks">
+          @for (item of legacy; track item) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+      </div>
+      <div appReveal [revealDelay]="100">
+        <h3>Santuários ligados à sua devoção</h3>
+        <ul class="ticks">
+          @for (item of shrines; track item) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--deep">
+  <div class="wrap prayer">
+    <div appReveal>
+      <h2>{{ prayer.title }}</h2>
+      <p>A oração que Carlo rezava diante do sacrário.</p>
+      <app-guided-prayer [prayer]="prayer" />
+      <div class="communion">
+        <p>
+          Comunhões espirituais de hoje: <strong>{{ devotion.counts().communions }}</strong>
+        </p>
+        <button type="button" class="btn btn--ghost" (click)="commune()">
+          <app-icon name="plus" [size]="18" /> Fiz uma comunhão espiritual
+        </button>
+      </div>
+    </div>
+    <div class="prayer-text" appReveal [revealDelay]="100">
+      @for (paragraph of prayer.paragraphs; track $index) {
+        <p>{{ paragraph }}</p>
+      }
+    </div>
+  </div>
+</section>

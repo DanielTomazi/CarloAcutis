@@ -1,0 +1,95 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+
+  app-icon {
+    color: var(--accent);
+  }
+
+  h2 {
+    margin-top: 1.1rem;
+    font-size: 1.4rem;
+    letter-spacing: -0.015em;
+  }
+
+  p {
+    margin-top: 0.6rem;
+    color: var(--muted);
+  }
+
+  .topic {
+    margin-top: auto;
+    padding-top: 1.25rem;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  // Destaque ao chegar pela busca
+  &:target {
+    border-color: var(--wheat);
+    box-shadow: 0 0 0 3px var(--wheat);
+  }
+}
+
+.profile {
+  display: grid;
+  gap: 3rem;
+
+  > div > p {
+    margin-top: 1rem;
+    font-size: 1.15rem;
+    color: var(--on-deep-muted);
+  }
+
+  h3 {
+    margin-top: 2.25rem;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.5rem;
+    margin-top: 0.75rem;
+    font-size: 1.1rem;
+    color: var(--wheat);
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1.75rem 2rem;
+  }
+
+  dl div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--line-deep);
+  }
+
+  dt {
+    color: var(--on-deep-muted);
+  }
+
+  dd {
+    font-size: 1.55rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+}
+
+@media (min-width: 900px) {
+  .profile {
+    grid-template-columns: 1fr 1.35fr;
+    gap: 6rem;
+  }
+}
